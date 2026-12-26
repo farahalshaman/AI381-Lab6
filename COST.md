@@ -29,16 +29,14 @@ calculator before you quote a number: prices and free grants change.
 - AKS starts to pay off with many services, steady traffic, or needs that Container Apps cannot meet (custom operators, GPUs, service mesh).
 - The biggest saving on AKS would be the cluster autoscaler plus spot nodes for non-critical work.
 
-## Lab 6: the LLM (Qwen on Ollama; the cloud size is qwen2.5:3b on CPU)
-
-Fill this table from `python -m llm.benchmark` (laptop, your model on CPU or GPU) and the cloud-size run
-(the `llm-deploy` workflow summary on Azure, or the benchmark against port 8003 on your laptop).
+## Lab 6: the LLM (Qwen on Ollama)
 
 | Where | Concurrency | Total tokens/s | Cost while running | $ per 1M tokens |
 |---|---|---|---|---|
 | Laptop (Qwen3:4B-Instruct, NVIDIA RTX 3050 Ti GPU) | 4 | 11.8 tokens/s | electricity only | about 0 |
-| Cloud size, 2 vCPU / 4 GiB (Container Apps, or your laptop) | 4 | measured | about $0.216 per hour | 0.216 / (tokens per second × 3600) × 1,000,000 |
+| Cloud-size configuration (Qwen2.5:3B, CPU, 2 vCPU / 4 GiB) | 1 | Not measured | about $0.216 per hour | Not measured |
 | Hosted API (for comparison) | n/a | n/a | per token | from the provider's price page |
 
-Scale to zero means the cloud LLM costs nothing while idle, but the first request after idle waits
-for a cold start (minutes for a large image): that trade-off belongs in your reflection.
+The cloud-size configuration was deployed locally using Docker with a 2 CPU and 4 GiB memory limit. The Ollama API successfully listed the Qwen2.5:3B model. However, the generation request did not complete, so CPU throughput was not measured.
+
+The CPU-only deployment trades inference speed for a smaller resource configuration. Scale to zero can reduce idle costs, but cold starts and slower CPU inference affect response time.
